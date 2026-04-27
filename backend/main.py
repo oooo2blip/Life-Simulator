@@ -315,8 +315,17 @@ def age_up_character(
     
     character.age += 1
     
-    health_decline = random.randint(1, 3)
-    character.health = max(0, character.health - health_decline)
+    if character.health < 50:
+        if character.energy > 30:
+            health_change = random.randint(1, 3)
+        else:
+            health_change = random.randint(-3, -1)
+    elif character.health > 80:
+        health_change = random.randint(-2, 0)
+    else:
+        health_change = random.randint(-1, 1)
+    
+    character.health = max(0, min(100, character.health + health_change))
     
     energy_recovery = random.randint(5, 15)
     character.energy = min(100, character.energy + energy_recovery)
